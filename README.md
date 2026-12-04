@@ -164,6 +164,21 @@ adb shell setprop debug.firebase.analytics.app <your.app.id>
 Declare the collected data in the Google Play **Data safety** form and the App Store **App Privacy** section.
 The Firebase SDKs ship their own iOS privacy manifests.
 
+
+## Support (Sponsorship)
+
+As an open-source project, any help is greatly appreciated. Financial support would serve as
+an investment in the continuous evolution and improvement of the application. So, if you'd like to 
+contribute financially towards the efforts, please consider these options:
+
+* [Github Sponsorship](https://github.com/users/lyskouski/sponsorship)
+* [Paypal](https://www.paypal.me/terCAD)
+* [Patreon](https://www.patreon.com/terCAD)
+* [Donorbox](https://donorbox.org/tercad)
+
+Or, [buy a :coffee:](https://www.buymeacoffee.com/lyskouski).
+
 ## License
 
 MIT
+
