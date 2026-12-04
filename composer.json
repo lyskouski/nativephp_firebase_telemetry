@@ -1,0 +1,69 @@
+{
+    "name": "tercad/nativephp-firebase-telemetry",
+    "description": "Firebase Analytics and Crashlytics for NativePHP Mobile apps, with consent-first defaults",
+    "type": "nativephp-plugin",
+    "license": "MIT",
+    "keywords": [
+        "nativephp",
+        "nativephp-plugin",
+        "firebase",
+        "analytics",
+        "crashlytics",
+        "telemetry",
+        "laravel"
+    ],
+    "authors": [
+        {
+            "name": "The terCAD team"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/console": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "nativephp/mobile": "^4.0",
+        "symfony/finder": "^7.0|^8.0",
+        "symfony/process": "^7.0|^8.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.24",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "pestphp/pest": "^3.0|^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Tercad\\FirebaseTelemetry\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tercad\\FirebaseTelemetry\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Tercad\\FirebaseTelemetry\\FirebaseTelemetryServiceProvider"
+            ],
+            "aliases": {
+                "FirebaseTelemetry": "Tercad\\FirebaseTelemetry\\Facades\\FirebaseTelemetry"
+            }
+        },
+        "nativephp": {
+            "manifest": "nativephp.json"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "lint": "pint",
+        "lint:test": "pint --test"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

@@ -1,0 +1,147 @@
+{
+    "namespace": "FirebaseTelemetry",
+
+    "bridge_functions": [
+        {
+            "name": "FirebaseTelemetry.SetCollectionEnabled",
+            "android": "com.tercad.nativephp.firebasetelemetry.FirebaseTelemetryFunctions.SetCollectionEnabled",
+            "ios": "FirebaseTelemetryFunctions.SetCollectionEnabled",
+            "params": ["context"],
+            "description": "Enable or disable Analytics and Crashlytics collection; disabling Crashlytics deletes unsent reports"
+        },
+        {
+            "name": "FirebaseTelemetry.SetConsent",
+            "android": "com.tercad.nativephp.firebasetelemetry.FirebaseTelemetryFunctions.SetConsent",
+            "ios": "FirebaseTelemetryFunctions.SetConsent",
+            "params": ["context"],
+            "description": "Update Google Consent Mode v2 states (analytics_storage, ad_storage, ad_user_data, ad_personalization)"
+        },
+        {
+            "name": "FirebaseTelemetry.LogEvent",
+            "android": "com.tercad.nativephp.firebasetelemetry.FirebaseTelemetryFunctions.LogEvent",
+            "ios": "FirebaseTelemetryFunctions.LogEvent",
+            "params": ["context"],
+            "description": "Log an Analytics event with optional parameters"
+        },
+        {
+            "name": "FirebaseTelemetry.SetUserId",
+            "android": "com.tercad.nativephp.firebasetelemetry.FirebaseTelemetryFunctions.SetUserId",
+            "ios": "FirebaseTelemetryFunctions.SetUserId",
+            "params": ["context"],
+            "description": "Set or clear the user identifier for Analytics and Crashlytics"
+        },
+        {
+            "name": "FirebaseTelemetry.SetUserProperty",
+            "android": "com.tercad.nativephp.firebasetelemetry.FirebaseTelemetryFunctions.SetUserProperty",
+            "ios": "FirebaseTelemetryFunctions.SetUserProperty",
+            "params": ["context"],
+            "description": "Set or clear an Analytics user property"
+        },
+        {
+            "name": "FirebaseTelemetry.ResetAnalyticsData",
+            "android": "com.tercad.nativephp.firebasetelemetry.FirebaseTelemetryFunctions.ResetAnalyticsData",
+            "ios": "FirebaseTelemetryFunctions.ResetAnalyticsData",
+            "params": ["context"],
+            "description": "Clear all Analytics data on the device and reset the app instance ID"
+        },
+        {
+            "name": "FirebaseTelemetry.RecordError",
+            "android": "com.tercad.nativephp.firebasetelemetry.FirebaseTelemetryFunctions.RecordError",
+            "ios": "FirebaseTelemetryFunctions.RecordError",
+            "params": ["context"],
+            "description": "Record a non-fatal Crashlytics issue built from a PHP or JavaScript exception"
+        },
+        {
+            "name": "FirebaseTelemetry.Log",
+            "android": "com.tercad.nativephp.firebasetelemetry.FirebaseTelemetryFunctions.Log",
+            "ios": "FirebaseTelemetryFunctions.Log",
+            "params": ["context"],
+            "description": "Add a breadcrumb message to the next Crashlytics report"
+        },
+        {
+            "name": "FirebaseTelemetry.SetCustomKeys",
+            "android": "com.tercad.nativephp.firebasetelemetry.FirebaseTelemetryFunctions.SetCustomKeys",
+            "ios": "FirebaseTelemetryFunctions.SetCustomKeys",
+            "params": ["context"],
+            "description": "Attach key/value pairs to subsequent Crashlytics reports"
+        },
+        {
+            "name": "FirebaseTelemetry.TestCrash",
+            "android": "com.tercad.nativephp.firebasetelemetry.FirebaseTelemetryFunctions.TestCrash",
+            "ios": "FirebaseTelemetryFunctions.TestCrash",
+            "params": ["context"],
+            "description": "Crash the app on purpose to verify the Crashlytics setup"
+        }
+    ],
+
+    "android": {
+        "min_version": 24,
+        "init_function": "com.tercad.nativephp.firebasetelemetry.initializeFirebaseTelemetry",
+        "dependencies": {
+            "implementation": [
+                "platform(com.google.firebase:firebase-bom:35.1.0)",
+                "com.google.firebase:firebase-analytics",
+                "com.google.firebase:firebase-crashlytics"
+            ]
+        },
+        "gradle_plugins": [
+            {
+                "id": "com.google.gms.google-services",
+                "version": "4.4.4",
+                "apply_to": "app"
+            },
+            {
+                "id": "com.google.firebase.crashlytics",
+                "version": "3.0.6",
+                "apply_to": "app"
+            }
+        ],
+        "meta_data": [
+            { "name": "firebase_analytics_collection_enabled", "value": false },
+            { "name": "firebase_crashlytics_collection_enabled", "value": false },
+            { "name": "google_analytics_adid_collection_enabled", "value": false },
+            { "name": "google_analytics_default_allow_ad_storage", "value": false },
+            { "name": "google_analytics_default_allow_ad_user_data", "value": false },
+            { "name": "google_analytics_default_allow_ad_personalization_signals", "value": false }
+        ],
+        "project_files": [
+            {
+                "sources": ["google-services.json", "firebase/google-services.json"],
+                "destination": "app/google-services.json",
+                "required": true
+            }
+        ]
+    },
+
+    "ios": {
+        "min_version": "15.0",
+        "init_function": "FirebaseTelemetryInit.configure",
+        "dependencies": {
+            "swift_packages": [],
+            "pods": [
+                { "name": "FirebaseAnalytics", "version": "~> 13.0" },
+                { "name": "FirebaseCrashlytics", "version": "~> 13.0" }
+            ]
+        },
+        "info_plist": {
+            "FIREBASE_ANALYTICS_COLLECTION_ENABLED": false,
+            "FirebaseCrashlyticsCollectionEnabled": false,
+            "GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_STORAGE": false,
+            "GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_USER_DATA": false,
+            "GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS": false
+        },
+        "project_files": [
+            {
+                "sources": ["GoogleService-Info.plist", "firebase/GoogleService-Info.plist"],
+                "destination": "NativePHP/GoogleService-Info.plist",
+                "required": true
+            }
+        ]
+    },
+
+    "events": [],
+
+    "hooks": {
+        "post_build": "nativephp:firebase-telemetry:upload-symbols"
+    }
+}
