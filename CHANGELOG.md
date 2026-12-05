@@ -4,7 +4,18 @@ All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+
+## v1.0.1
+
+### Fixed
+- Android build failing with "Module was compiled with an incompatible version
+  of Kotlin" on NativePHP Mobile v4, whose generated project compiles with
+  Kotlin 2.0: the Firebase BoM is pinned to 34.10.0, the last one whose
+  `play-services-measurement` libraries carry Kotlin 2.1 metadata
+  (35.x ships 2.4, 34.11+ ships 2.2).
+
+
+## v1.0.0
 
 ### Added
 - Firebase Analytics: events with Firebase rule validation, screen views,

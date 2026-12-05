@@ -15,6 +15,8 @@ The official NativePHP `firebase` plugin covers push notifications. This plugin 
 
 - PHP 8.3+, Laravel 11–13, `nativephp/mobile` ^4.0
 - Android API 24+, iOS 15+
+- Android dependencies use the Firebase BoM 34.10.0: newer BoMs ship libraries compiled with Kotlin 2.2+, which the
+  Kotlin 2.0 compiler of the NativePHP v4 Android project cannot read
 - A Firebase project with an Android app and/or an iOS app registered for your `NATIVEPHP_APP_ID`
 
 ## Installation
