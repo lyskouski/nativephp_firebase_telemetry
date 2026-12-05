@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
 
+## v1.0.2
+
+### Fixed
+- iOS build failing in `pod install`: the `FirebaseAnalytics` and
+  `FirebaseCrashlytics` pods required `~> 13.0`, a version that does not exist;
+  they now require `~> 12.0` (12.19.0 at the time of writing, iOS 15+).
+
+
 ## v1.0.1
 
 ### Fixed

@@ -119,8 +119,8 @@
         "dependencies": {
             "swift_packages": [],
             "pods": [
-                { "name": "FirebaseAnalytics", "version": "~> 13.0" },
-                { "name": "FirebaseCrashlytics", "version": "~> 13.0" }
+                { "name": "FirebaseAnalytics", "version": "~> 12.0" },
+                { "name": "FirebaseCrashlytics", "version": "~> 12.0" }
             ]
         },
         "info_plist": {
